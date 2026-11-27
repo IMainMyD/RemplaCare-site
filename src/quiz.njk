@@ -1,6 +1,6 @@
 ---
-title: "Combien tu peux te verser ? — quiz infirmier remplaçant"
-description: "3 questions, 1 minute : découvre combien tu peux te verser chaque mois en tant qu'infirmier libéral remplaçant, et combien mettre de côté pour l'URSSAF, la CARPIMKO et l'impôt."
+title: "Combien tu peux te verser ? — quiz infirmier libéral"
+description: "En 1 minute, découvre combien tu peux te verser chaque mois en tant qu'infirmier libéral, remplaçant ou titulaire, en micro-BNC ou aux frais réels, et combien mettre de côté pour l'URSSAF, la CARPIMKO et l'impôt."
 robots: "index,follow"
 ---
 {# Page du quiz, destination des publicités : en tutoiement comme les pubs et les posts Instagram,
@@ -53,6 +53,25 @@ robots: "index,follow"
   @keyframes r{to{transform:rotate(360deg)}}
   .boite-erreur{background:#FBE5E5;border:1px solid #E84545;color:#8A1F1F;border-radius:18px;padding:16px;margin-bottom:16px}
   @media(max-width:420px){ .quiz-wrap h1{font-size:28px} .quiz-wrap h2{font-size:23px} .choix{grid-template-columns:repeat(2,1fr)} .carte .montant{font-size:32px} }
+  .quiz-wrap [hidden]{display:none !important}
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+  .options button{min-height:64px;padding:12px;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:20px;color:var(--navy);
+                  background:#FFFFFF;border:2px solid var(--line);border-radius:16px;cursor:pointer}
+  .options button[aria-pressed=true]{border-color:var(--green);background:#E3EFEC}
+  .sous-question{margin-top:8px}
+  .sous-question h3{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:21px;line-height:1.25;margin:0 0 12px;color:var(--navy)}
+  .comparer{display:flex;align-items:center;gap:12px;min-height:44px;margin:4px 0 18px;font-size:16px;color:var(--ink);cursor:pointer}
+  .comparer input{width:22px;height:22px;accent-color:var(--green);flex-shrink:0}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+  .regime{background:#FFFFFF;border:2px solid var(--line);border-radius:20px;padding:18px 16px;min-width:0}
+  .regime.gagnant{border-color:var(--green)}
+  .regime h3{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:20px;margin:0 0 4px;color:var(--navy)}
+  .badge{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff;
+         background:var(--green);border-radius:999px;padding:3px 10px;margin:0 0 10px}
+  .regime .lib{font-size:14px;color:var(--muted);margin:10px 0 2px}
+  .regime .montant{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:24px;line-height:1.15;margin:0;color:var(--navy)}
+  .regime .na{font-size:15px;color:var(--muted);margin:10px 0 0}
+  @media(max-width:420px){ .duo{grid-template-columns:1fr} }
 </style>
 {% endblock %}
 {% block content %}
@@ -60,43 +79,66 @@ robots: "index,follow"
   <div class="progress" aria-hidden="true"><span id="barre"></span></div>
 
   <section class="ecran actif" id="e-accueil">
-    <p class="etape">Infirmier remplaçant</p>
+    <p class="etape">Infirmier libéral</p>
     <h1>Combien tu peux te verser chaque mois&nbsp;?</h1>
-    <p class="sub">3 questions, 1 minute. Tu obtiens ce que tu peux te verser et ce qu'il faut mettre de côté pour l'URSSAF, la CARPIMKO et l'impôt. Gratuit, sans inscription.</p>
+    <p class="sub">En 1 minute, notre calculateur te donne une estimation de ce que tu gagnes vraiment avec ton activité. C'est gratuit et sans inscription.</p>
     <button class="cta" id="commencer">C'est parti</button>
   </section>
 
-  <section class="ecran" id="e-1">
-    <p class="etape">Question 1 sur 3</p>
+  <section class="ecran" id="e-jours">
+    <p class="etape">Question 1 sur 4</p>
     <h2>Combien de jours tu travailles par mois&nbsp;?</h2>
-    <p class="aide">En moyenne, sur un mois normal.</p>
+    <p class="aide">En moyenne chaque mois.</p>
     <div class="choix" id="choix-jours">
       <button type="button" data-v="8">8</button><button type="button" data-v="12">12</button>
       <button type="button" data-v="16">16</button><button type="button" data-v="20">20</button>
     </div>
     <div class="champ"><input id="jours" type="text" inputmode="numeric" autocomplete="off" placeholder="Autre"><span>jours</span></div>
-    <p class="erreur-champ" id="err-1"></p>
-    <button class="cta" data-suivant="1">Continuer</button>
+    <p class="erreur-champ" id="err-jours"></p>
+    <button class="cta" data-suivant="jours">Continuer</button>
   </section>
 
-  <section class="ecran" id="e-2">
-    <p class="etape">Question 2 sur 3</p>
-    <h2>Combien tu factures en moyenne par jour&nbsp;?</h2>
-    <p class="aide">Ton chiffre d'affaires d'une journée de tournée, avant la rétrocession.</p>
+  <section class="ecran" id="e-tarif">
+    <p class="etape">Question 2 sur 4</p>
+    <h2>Quel est ton chiffre d'affaires journalier moyen&nbsp;?</h2>
     <div class="champ"><input id="tarif" type="text" inputmode="numeric" autocomplete="off" placeholder="300"><span>€ / jour</span></div>
-    <p class="erreur-champ" id="err-2"></p>
-    <button class="cta" data-suivant="2">Continuer</button>
-    <button class="retour" data-retour="2">Retour</button>
+    <p class="erreur-champ" id="err-tarif"></p>
+    <button class="cta" data-suivant="tarif">Continuer</button>
+    <button class="retour" data-retour="jours">Retour</button>
   </section>
 
-  <section class="ecran" id="e-3">
-    <p class="etape">Question 3 sur 3</p>
-    <h2>Quelle part tu rétrocèdes au titulaire&nbsp;?</h2>
-    <p class="aide">Souvent entre 10 et 20&nbsp;%. Mets 0 si tu n'en verses pas.</p>
-    <div class="champ"><input id="retro" type="text" inputmode="decimal" autocomplete="off" placeholder="15"><span>%</span></div>
-    <p class="erreur-champ" id="err-3"></p>
-    <button class="cta" data-suivant="3">Voir mon résultat</button>
-    <button class="retour" data-retour="3">Retour</button>
+  <section class="ecran" id="e-statut">
+    <p class="etape">Question 3 sur 4</p>
+    <h2>Es-tu remplaçant ou titulaire&nbsp;?</h2>
+    <div class="options" id="choix-statut">
+      <button type="button" data-statut="remplacant">Remplaçant</button>
+      <button type="button" data-statut="titulaire">Titulaire</button>
+    </div>
+    <div class="sous-question" id="bloc-retro" hidden>
+      <h3>Quelle part tu rétrocèdes au titulaire&nbsp;?</h3>
+      <div class="champ"><input id="retro" type="text" inputmode="decimal" autocomplete="off" placeholder="15"><span>%</span></div>
+      <p class="erreur-champ" id="err-retro"></p>
+      <button class="cta" data-suivant="statut">Continuer</button>
+    </div>
+    <button class="retour" data-retour="tarif">Retour</button>
+  </section>
+
+  <section class="ecran" id="e-regime">
+    <p class="etape">Question 4 sur 4</p>
+    <h2>Micro-BNC ou frais réels&nbsp;?</h2>
+    <div class="options" id="choix-regime">
+      <button type="button" data-regime="micro_bnc">Micro-BNC</button>
+      <button type="button" data-regime="reel">Frais réels</button>
+    </div>
+    <div class="sous-question">
+      <h3>Quelles sont tes charges mensuelles approximatives&nbsp;?</h3>
+      <div class="champ"><input id="charges" type="text" inputmode="numeric" autocomplete="off" placeholder="600"><span>€ / mois</span></div>
+      <p class="aide">Voiture, assurance, matériel, téléphone…</p>
+    </div>
+    <label class="comparer"><input type="checkbox" id="comparer"> Comparer le micro-BNC et les frais réels</label>
+    <p class="erreur-champ" id="err-regime"></p>
+    <button class="cta" data-suivant="regime">Voir mon résultat</button>
+    <button class="retour" data-retour="statut">Retour</button>
   </section>
 
   <section class="ecran" id="e-chargement">
@@ -106,26 +148,54 @@ robots: "index,follow"
   <section class="ecran" id="e-erreur">
     <div class="boite-erreur">Le calcul n'a pas abouti. Vérifie ta connexion et réessaie.</div>
     <button class="cta" id="reessayer">Réessayer</button>
-    <button class="retour" data-retour="erreur">Modifier mes réponses</button>
+    <button class="retour" data-retour="regime">Modifier mes réponses</button>
   </section>
 
   <section class="ecran" id="e-resultat">
-    <p class="etape">Ton estimation</p>
-    <div class="carte">
-      <p class="lib">Tu peux te verser chaque mois</p>
-      <p class="montant" id="r-verser">—</p>
-      <p class="note" id="r-verser-note"></p>
+    <p class="etape" id="r-titre">Ton estimation</p>
+
+    <div id="r-simple">
+      <div class="carte">
+        <p class="lib">Tu peux te verser chaque mois</p>
+        <p class="montant" id="r-verser">—</p>
+        <p class="note" id="r-verser-note"></p>
+      </div>
+      <div class="carte claire">
+        <p class="lib">À mettre de côté chaque mois</p>
+        <p class="montant" id="r-provision">—</p>
+        <p class="note" id="r-provision-note"></p>
+      </div>
     </div>
-    <div class="carte claire">
-      <p class="lib">À mettre de côté chaque mois</p>
-      <p class="montant" id="r-provision">—</p>
-      <p class="note" id="r-provision-note"></p>
+
+    <div id="r-comparaison" hidden>
+      <div class="duo">
+        <div class="regime" id="c-micro">
+          <h3>Micro-BNC</h3>
+          <p class="badge" hidden>Le plus avantageux</p>
+          <div class="chiffres">
+            <p class="lib">Tu peux te verser chaque mois</p><p class="montant c-verser"></p>
+            <p class="lib">À mettre de côté chaque mois</p><p class="montant c-provision"></p>
+          </div>
+          <p class="na" hidden>Non applicable au-delà de 77&nbsp;700&nbsp;€ de chiffre d'affaires par an.</p>
+        </div>
+        <div class="regime" id="c-reel">
+          <h3>Frais réels</h3>
+          <p class="badge" hidden>Le plus avantageux</p>
+          <div class="chiffres">
+            <p class="lib">Tu peux te verser chaque mois</p><p class="montant c-verser"></p>
+            <p class="lib">À mettre de côté chaque mois</p><p class="montant c-provision"></p>
+          </div>
+          <p class="na" hidden></p>
+        </div>
+      </div>
+      <p class="aide" style="margin:0">Après cotisations et charges. Le bas de chaque fourchette tient compte de l'impôt sur le revenu estimé ; la part à mettre de côté couvre l'URSSAF et la CARPIMKO, plus l'impôt pour le haut.</p>
     </div>
+
     <div class="hypo">
       <strong>Hypothèses</strong>
       <ul>
         <li id="r-ca"></li>
-        <li>Micro-BNC, 600&nbsp;€ de frais pro par mois (voiture, assurance, matériel).</li>
+        <li id="r-charges"></li>
         <li>11 mois travaillés par an, lissés sur 12.</li>
         <li id="r-plafond" hidden>Au-delà de 77&nbsp;700&nbsp;€ de chiffre d'affaires par an, tu sors du micro-BNC : cette estimation n'est plus qu'indicative.</li>
       </ul>
@@ -177,128 +247,216 @@ window.suivreQuiz = function(nom, props){
   "use strict";
   var Q = window.QuizCalcul;
   var ENDPOINT = "https://eyackplrxyqsrrpsmarz.supabase.co/functions/v1/compute-net";
-  // Clé ANON, publique par conception (la même que simulateur.html) : elle ne donne accès à aucune donnée.
+  // Clé ANON, publique par conception (la même que le simulateur) : elle ne donne accès à aucune donnée.
   var ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV5YWNrcGxyeHlxc3JycHNtYXJ6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg1MDMxMjUsImV4cCI6MjA5NDA3OTEyNX0.Png9VY6FIYLIDY5EeI0avymkxOz9EJcGyo9MBbI86MY";
-  var FRAIS_ANNUELS = 600 * 12;
 
   var $ = function(id){ return document.getElementById(id); };
-  // Mesure d'audience : branchée plus bas (PostHog), sans effet si elle n'est pas chargée.
   var suivre = window.suivreQuiz || function(){};
+  var e = Q.euros;
 
-  var PROGRES = { accueil: 0, "1": 20, "2": 45, "3": 70, chargement: 90, erreur: 90, resultat: 100 };
+  var ETAPES = { jours: 1, tarif: 2, statut: 3, regime: 4 };
+  var PROGRES = { accueil: 0, jours: 15, tarif: 35, statut: 55, regime: 75, chargement: 90, erreur: 90, resultat: 100 };
+  var reponses = { statut: null, regime: null };
+
   function montrer(nom){
-    document.querySelectorAll(".ecran").forEach(function(e){ e.classList.remove("actif"); });
+    document.querySelectorAll(".ecran").forEach(function(x){ x.classList.remove("actif"); });
     $("e-" + nom).classList.add("actif");
     $("barre").style.width = PROGRES[nom] + "%";
     window.scrollTo(0, 0);
-    if (nom === "1" || nom === "2" || nom === "3") {
-      suivre("quiz_etape", { etape: Number(nom) });
-      var champ = $("e-" + nom).querySelector("input");
-      if (champ && window.matchMedia("(min-width: 700px)").matches) champ.focus();
+    if (ETAPES[nom]) {
+      suivre("quiz_etape", { etape: ETAPES[nom] });
+      var champ = $("e-" + nom).querySelector(".champ input");
+      if (champ && champ.offsetParent && window.matchMedia("(min-width: 700px)").matches) champ.focus();
     }
+  }
+
+  // ── Saisies ──────────────────────────────────────────────────────────────
+  var REGLES = {
+    jours:   { min: 1, max: 31,    msg: "Indique un nombre de jours entre 1 et 31." },
+    tarif:   { min: 1, max: 2000,  msg: "Indique un montant entre 1 et 2 000 € par jour." },
+    retro:   { min: 0, max: 50,    msg: "Indique un pourcentage entre 0 et 50." },
+    charges: { min: 0, max: 20000, msg: "Indique tes charges entre 0 et 20 000 € par mois." }
+  };
+  function lire(id, errId){
+    var r = REGLES[id], v = Q.lireNombre($(id).value);
+    var ok = v != null && v >= r.min && v <= r.max;
+    if (errId) $(errId).textContent = ok ? "" : r.msg;
+    return ok ? v : null;
+  }
+  function presser(groupe, attr, valeur){
+    document.querySelectorAll("#" + groupe + " button").forEach(function(b){
+      b.setAttribute("aria-pressed", String(b.getAttribute(attr) === valeur));
+    });
   }
 
   // Question 1 : un tap sur un choix rapide remplit le champ.
   document.querySelectorAll("#choix-jours button").forEach(function(b){
-    b.addEventListener("click", function(){ $("jours").value = b.dataset.v; marquerChoix(); allerA(1); });
+    b.addEventListener("click", function(){ $("jours").value = b.dataset.v; presser("choix-jours", "data-v", b.dataset.v); suivant("jours"); });
   });
-  function marquerChoix(){
-    document.querySelectorAll("#choix-jours button").forEach(function(b){
-      b.setAttribute("aria-pressed", String(b.dataset.v === $("jours").value));
-    });
-  }
-  $("jours").addEventListener("input", marquerChoix);
+  $("jours").addEventListener("input", function(){ presser("choix-jours", "data-v", $("jours").value); });
 
-  var REGLES = {
-    1: { id: "jours", min: 1, max: 31, msg: "Indique un nombre de jours entre 1 et 31." },
-    2: { id: "tarif", min: 1, max: 2000, msg: "Indique un montant entre 1 et 2 000 € par jour." },
-    3: { id: "retro", min: 0, max: 50, msg: "Indique un pourcentage entre 0 et 50." }
-  };
-  function valeur(n){
-    var r = REGLES[n], v = Q.lireNombre($(r.id).value);
-    var ok = v != null && v >= r.min && v <= r.max;
-    $("err-" + n).textContent = ok ? "" : r.msg;
-    return ok ? v : null;
-  }
-  function allerA(n){
-    if (valeur(n) == null) return;
-    if (n < 3) montrer(String(n + 1)); else calculer();
+  // Question 3 : remplaçant → rétrocession sur le même écran ; titulaire → question suivante.
+  document.querySelectorAll("#choix-statut button").forEach(function(b){
+    b.addEventListener("click", function(){
+      reponses.statut = b.dataset.statut;
+      presser("choix-statut", "data-statut", reponses.statut);
+      $("bloc-retro").hidden = reponses.statut !== "remplacant";
+      if (reponses.statut === "titulaire") montrer("regime");
+      else if (window.matchMedia("(min-width: 700px)").matches) $("retro").focus();
+    });
+  });
+
+  // Question 4 : régime, charges, comparaison.
+  document.querySelectorAll("#choix-regime button").forEach(function(b){
+    b.addEventListener("click", function(){
+      reponses.regime = b.dataset.regime;
+      presser("choix-regime", "data-regime", reponses.regime);
+      $("err-regime").textContent = "";
+    });
+  });
+
+  function suivant(ecran){
+    if (ecran === "jours")  { if (lire("jours", "err-jours") != null) montrer("tarif"); return; }
+    if (ecran === "tarif")  { if (lire("tarif", "err-tarif") != null) montrer("statut"); return; }
+    if (ecran === "statut") { if (lire("retro", "err-retro") != null) montrer("regime"); return; }
+    if (ecran === "regime") calculer();
   }
   document.querySelectorAll("[data-suivant]").forEach(function(b){
-    b.addEventListener("click", function(){ allerA(Number(b.dataset.suivant)); });
+    b.addEventListener("click", function(){ suivant(b.dataset.suivant); });
   });
-  document.querySelectorAll(".champ input").forEach(function(input, i){
-    input.addEventListener("keydown", function(ev){ if (ev.key === "Enter") allerA(i + 1); });
+  [["jours","jours"],["tarif","tarif"],["retro","statut"],["charges","regime"]].forEach(function(p){
+    $(p[0]).addEventListener("keydown", function(ev){ if (ev.key === "Enter") suivant(p[1]); });
   });
   document.querySelectorAll("[data-retour]").forEach(function(b){
-    b.addEventListener("click", function(){
-      var d = b.dataset.retour;
-      montrer(d === "erreur" ? "3" : String(Number(d) - 1));
-    });
+    b.addEventListener("click", function(){ montrer(b.dataset.retour); });
   });
-  $("commencer").addEventListener("click", function(){ montrer("1"); });
+  $("commencer").addEventListener("click", function(){ montrer("jours"); });
   $("reessayer").addEventListener("click", calculer);
-  $("refaire").addEventListener("click", function(){ montrer("1"); });
+  $("refaire").addEventListener("click", function(){ montrer("jours"); });
+
+  // ── Calcul ───────────────────────────────────────────────────────────────
+  function appeler(regime, ca, chargesAnnuelles, signal){
+    return fetch(ENDPOINT, {
+      method: "POST",
+      signal: signal,
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + ANON_KEY, "apikey": ANON_KEY },
+      body: JSON.stringify({ caAnnuel: ca, chargesAnnuelles: chargesAnnuelles, regime: regime, remplacant: reponses.statut !== "titulaire" })
+    }).then(function(r){
+      return r.json().then(function(d){ if (!r.ok || !d || !d.resultat) throw new Error("calcul"); return d.resultat; });
+    });
+  }
 
   // Une seule requête compte : la dernière lancée. Délai maximal de 15 s, puis écran d'erreur.
   var requete = 0;
   function calculer(){
-    var jours = valeur(1), tarif = valeur(2), retro = valeur(3);
-    if (jours == null || tarif == null || retro == null) return;
+    var jours = lire("jours"), tarif = lire("tarif");
+    var retro = reponses.statut === "remplacant" ? lire("retro") : 0;
+    var charges = lire("charges", "err-regime");
+    var comparer = $("comparer").checked;
+    if (jours == null) return montrer("jours");
+    if (tarif == null) return montrer("tarif");
+    if (!reponses.statut || retro == null) return montrer("statut");
+    if (charges == null) return;
+    if (!comparer && !reponses.regime) { $("err-regime").textContent = "Choisis micro-BNC ou frais réels, ou coche la comparaison."; return; }
+
     var ca = Q.caAnnuel(jours, tarif, retro);
+    var chargesAnnuelles = Math.round(charges * 12);
+    var regimes = comparer ? ["micro_bnc", "reel"] : [reponses.regime];
     var num = ++requete;
     var ctrl = window.AbortController ? new AbortController() : null;
     var minuterie = setTimeout(function(){ if (ctrl) ctrl.abort(); if (num === requete) montrer("erreur"); }, 15000);
     montrer("chargement");
-    fetch(ENDPOINT, {
-      method: "POST",
-      signal: ctrl ? ctrl.signal : undefined,
-      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + ANON_KEY, "apikey": ANON_KEY },
-      body: JSON.stringify({ caAnnuel: ca, chargesAnnuelles: FRAIS_ANNUELS, regime: "micro_bnc", remplacant: true })
+
+    Promise.all(regimes.map(function(rg){
+      // Au-delà du plafond, le micro-BNC n'existe pas : en comparaison on ne le calcule pas.
+      if (comparer && rg === "micro_bnc" && !Q.microApplicable(ca)) return null;
+      return appeler(rg, ca, chargesAnnuelles, ctrl ? ctrl.signal : undefined);
+    }))
+    .then(function(res){
+      if (num !== requete) return;
+      if (comparer) afficherComparaison(res[0], res[1], ca, charges);
+      else afficherSimple(res[0], reponses.regime, ca, charges);
     })
-    .then(function(r){ return r.json().then(function(d){ if (!r.ok || !d || !d.resultat) throw new Error("calcul"); return d.resultat; }); })
-    .then(function(res){ if (num === requete) afficher(res, ca); })
     .catch(function(){ if (num === requete) montrer("erreur"); })
     .then(function(){ clearTimeout(minuterie); });
   }
 
-  function afficher(r, ca){
+  function texteVerser(v){
+    if (!v) return null;
+    if (v.max <= 0) return "Rien pour l'instant";
+    if (v.forme === "fourchette") return e(v.min) + " à " + e(v.max);
+    if (v.forme === "montant") return "Environ " + e(v.max);
+    return "Jusqu'à " + e(v.max);
+  }
+  function provisionDe(r){
+    return Q.fourchetteProvision(r.provisionMensuelle)
+        || Q.fourchetteProvision(r.aProvisionnerMensuel == null ? null : { min: r.aProvisionnerMensuel, max: null });
+  }
+  function texteProvision(p){
+    if (!p) return "—";
+    if (p.forme === "fourchette") return e(p.min) + " à " + e(p.max);
+    if (p.forme === "montant") return "Environ " + e(p.min);
+    return "Au moins " + e(p.min);
+  }
+
+  function hypotheses(ca, charges){
+    $("r-ca").textContent = (reponses.statut === "remplacant" ? "Chiffre d'affaires après rétrocession : " : "Chiffre d'affaires : ") + e(ca) + " par an.";
+    $("r-charges").textContent = "Charges : " + e(charges) + " par mois.";
+  }
+
+  function afficherSimple(r, regime, ca, charges){
     var v = Q.fourchetteVerser(r);
-    var e = Q.euros;
     if (!v) { montrer("erreur"); return; }
-    if (v.max <= 0) {
-      $("r-verser").textContent = "Rien pour l'instant";
-      $("r-verser-note").textContent = "Avec ces chiffres, les cotisations et les frais absorbent tout ton chiffre d'affaires.";
-    } else if (v.forme === "fourchette") {
-      $("r-verser").textContent = e(v.min) + " à " + e(v.max);
-      $("r-verser-note").textContent = "Après cotisations et frais. Le bas tient compte de l'impôt sur le revenu estimé.";
-    } else if (v.forme === "montant") {
-      $("r-verser").textContent = "Environ " + e(v.max);
-      $("r-verser-note").textContent = "Après cotisations et frais. À ce niveau de revenu, l'impôt estimé est nul.";
-    } else {
-      $("r-verser").textContent = "Jusqu'à " + e(v.max);
-      $("r-verser-note").textContent = "Après cotisations et frais, avant l'impôt sur le revenu, qui n'a pas pu être estimé.";
-    }
+    $("r-titre").textContent = regime === "reel" ? "Ton estimation aux frais réels" : "Ton estimation en micro-BNC";
+    $("r-simple").hidden = false; $("r-comparaison").hidden = true;
 
-    var p = Q.fourchetteProvision(r.provisionMensuelle)
-         || Q.fourchetteProvision(r.aProvisionnerMensuel == null ? null : { min: r.aProvisionnerMensuel, max: null });
-    if (!p) {
-      $("r-provision").textContent = "—";
-      $("r-provision-note").textContent = "Le détail des cotisations n'a pas pu être calculé.";
-    } else if (p.forme === "fourchette") {
-      $("r-provision").textContent = e(p.min) + " à " + e(p.max);
-      $("r-provision-note").textContent = "URSSAF et CARPIMKO pour le bas, impôt sur le revenu en plus pour le haut.";
-    } else if (p.forme === "montant") {
-      $("r-provision").textContent = "Environ " + e(p.min);
-      $("r-provision-note").textContent = "URSSAF et CARPIMKO. À ce niveau de revenu, l'impôt estimé est nul.";
-    } else {
-      $("r-provision").textContent = "Au moins " + e(p.min);
-      $("r-provision-note").textContent = "URSSAF et CARPIMKO. L'impôt sur le revenu n'a pas pu être estimé.";
-    }
+    $("r-verser").textContent = texteVerser(v);
+    $("r-verser-note").textContent =
+      v.max <= 0 ? "Avec ces chiffres, les cotisations et les charges absorbent tout ton chiffre d'affaires."
+      : v.forme === "fourchette" ? "Après cotisations et charges. Le bas tient compte de l'impôt sur le revenu estimé."
+      : v.forme === "montant" ? "Après cotisations et charges. À ce niveau de revenu, l'impôt estimé est nul."
+      : "Après cotisations et charges, avant l'impôt sur le revenu, qui n'a pas pu être estimé.";
 
-    $("r-ca").textContent = "Chiffre d'affaires après rétrocession : " + e(ca) + " par an.";
-    $("r-plafond").hidden = ca <= 77700;
+    var p = provisionDe(r);
+    $("r-provision").textContent = texteProvision(p);
+    $("r-provision-note").textContent =
+      !p ? "Le détail des cotisations n'a pas pu être calculé."
+      : p.forme === "fourchette" ? "URSSAF et CARPIMKO pour le bas, impôt sur le revenu en plus pour le haut."
+      : p.forme === "montant" ? "URSSAF et CARPIMKO. À ce niveau de revenu, l'impôt estimé est nul."
+      : "URSSAF et CARPIMKO. L'impôt sur le revenu n'a pas pu être estimé.";
 
+    hypotheses(ca, charges);
+    $("r-plafond").hidden = regime !== "micro_bnc" || Q.microApplicable(ca);
+    terminer(v.max <= 0 ? "nul" : v.forme, "simple");
+  }
+
+  function remplirRegime(id, r, naTexte){
+    var bloc = $(id), v = r ? Q.fourchetteVerser(r) : null;
+    bloc.querySelector(".chiffres").hidden = !v;
+    bloc.querySelector(".na").hidden = !!v;
+    if (!v) { if (naTexte) bloc.querySelector(".na").textContent = naTexte; return null; }
+    bloc.querySelector(".c-verser").textContent = texteVerser(v);
+    bloc.querySelector(".c-provision").textContent = texteProvision(provisionDe(r));
+    return v;
+  }
+
+  function afficherComparaison(rMicro, rReel, ca, charges){
+    var vMicro = remplirRegime("c-micro", rMicro, null);
+    var vReel = remplirRegime("c-reel", rReel, "Le calcul n'a pas abouti pour ce régime.");
+    if (!vMicro && !vReel) { montrer("erreur"); return; }
+    var gagnant = Q.meilleurRegime(vMicro, vReel);
+    [["c-micro", "micro"], ["c-reel", "reel"]].forEach(function(x){
+      $(x[0]).classList.toggle("gagnant", gagnant === x[1]);
+      $(x[0]).querySelector(".badge").hidden = gagnant !== x[1];
+    });
+    $("r-titre").textContent = "Micro-BNC ou frais réels";
+    $("r-simple").hidden = true; $("r-comparaison").hidden = false;
+    hypotheses(ca, charges);
+    $("r-plafond").hidden = true;
+    terminer("comparaison", "comparaison");
+  }
+
+  function terminer(forme, mode){
     var liens = Q.liensTelechargement(navigator.userAgent);
     [["lien-ios", liens.ios], ["lien-android", liens.android]].forEach(function(x){
       var a = $(x[0]);
@@ -307,7 +465,7 @@ window.suivreQuiz = function(nom, props){
       if (x[1]) a.href = x[1];
     });
     montrer("resultat");
-    suivre("quiz_resultat", { forme: v.max <= 0 ? "nul" : v.forme });
+    suivre("quiz_resultat", { forme: forme, mode: mode });
   }
 
   suivre("quiz_vu", {});

@@ -6,6 +6,19 @@
   var MOIS_TRAVAILLES = 11;
   var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 
+  var PLAFOND_MICRO = 77700;
+
+  function microApplicable(ca) { return ca <= PLAFOND_MICRO; }
+
+  // Compare deux fourchettes « à te verser » (fourchetteVerser) : le haut le plus élevé l'emporte.
+  function meilleurRegime(micro, reel) {
+    if (!micro && !reel) return null;
+    if (!micro) return 'reel';
+    if (!reel) return 'micro';
+    if (micro.max === reel.max) return null;
+    return micro.max > reel.max ? 'micro' : 'reel';
+  }
+
   function caAnnuel(jours, tarif, retroPct) {
     return Math.round(jours * tarif * (1 - retroPct / 100) * MOIS_TRAVAILLES);
   }
@@ -66,7 +79,7 @@
     return o;
   }
 
-  var api = { caAnnuel: caAnnuel, fourchetteVerser: fourchetteVerser, fourchetteProvision: fourchetteProvision,
+  var api = { caAnnuel: caAnnuel, microApplicable: microApplicable, meilleurRegime: meilleurRegime, PLAFOND_MICRO: PLAFOND_MICRO, fourchetteVerser: fourchetteVerser, fourchetteProvision: fourchetteProvision,
     euros: euros, lireNombre: lireNombre, liensTelechargement: liensTelechargement, proprietesUtm: proprietesUtm, MOIS_TRAVAILLES: MOIS_TRAVAILLES };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.QuizCalcul = api;

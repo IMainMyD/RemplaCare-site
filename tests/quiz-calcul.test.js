@@ -65,3 +65,20 @@ test('à te verser : net absent → null, jamais NaN', () => {
 test('à te verser : bas négatif → plafond (jamais « 0 € à X € »)', () => {
   assert.deepEqual(Q.fourchetteVerser({ netMensuel: 100, impotAnnuel: 2400 }), { forme: 'plafond', min: null, max: 100 });
 });
+
+test('micro-BNC applicable jusqu’à 77 700 € de CA', () => {
+  assert.equal(Q.microApplicable(77700), true);
+  assert.equal(Q.microApplicable(77701), false);
+});
+
+test('meilleur régime : le plus haut « à te verser », égalité → aucun', () => {
+  assert.equal(Q.meilleurRegime({ max: 2500 }, { max: 2700 }), 'reel');
+  assert.equal(Q.meilleurRegime({ max: 2900 }, { max: 2700 }), 'micro');
+  assert.equal(Q.meilleurRegime({ max: 2700 }, { max: 2700 }), null);
+});
+
+test('meilleur régime : un seul calculable → celui-là', () => {
+  assert.equal(Q.meilleurRegime(null, { max: 2700 }), 'reel');
+  assert.equal(Q.meilleurRegime({ max: 2500 }, null), 'micro');
+  assert.equal(Q.meilleurRegime(null, null), null);
+});

@@ -1,6 +1,6 @@
 ---
 title: "Combien tu peux te verser ? — quiz infirmier libéral"
-description: "En 1 minute, découvre combien tu peux te verser chaque mois en tant qu'infirmier libéral, remplaçant ou titulaire, en micro-BNC ou aux frais réels, et combien mettre de côté pour l'URSSAF, la CARPIMKO et l'impôt."
+description: "En 1 minute, découvre combien tu peux te verser chaque mois en tant qu'infirmier libéral, remplaçant ou titulaire, en micro-BNC ou au régime réel, et combien mettre de côté pour l'URSSAF, la CARPIMKO et l'impôt."
 robots: "index,follow"
 ---
 {# Page du quiz, destination des publicités : en tutoiement comme les pubs et les posts Instagram,
@@ -126,17 +126,17 @@ robots: "index,follow"
 
   <section class="ecran" id="e-regime">
     <p class="etape">Question 4 sur 4</p>
-    <h2>Micro-BNC ou frais réels&nbsp;?</h2>
+    <h2>Micro-BNC ou régime réel&nbsp;?</h2>
     <div class="options" id="choix-regime">
       <button type="button" data-regime="micro_bnc">Micro-BNC</button>
-      <button type="button" data-regime="reel">Frais réels</button>
+      <button type="button" data-regime="reel">Régime réel</button>
     </div>
     <div class="sous-question">
       <h3>Quelles sont tes charges mensuelles approximatives&nbsp;?</h3>
       <div class="champ"><input id="charges" type="text" inputmode="numeric" autocomplete="off" placeholder="600"><span>€ / mois</span></div>
       <p class="aide">Voiture, assurance, matériel, téléphone…</p>
     </div>
-    <label class="comparer"><input type="checkbox" id="comparer"> Comparer le micro-BNC et les frais réels</label>
+    <label class="comparer"><input type="checkbox" id="comparer"> Comparer le micro-BNC et le régime réel</label>
     <p class="erreur-champ" id="err-regime"></p>
     <button class="cta" data-suivant="regime">Voir mon résultat</button>
     <button class="retour" data-retour="statut">Retour</button>
@@ -157,7 +157,7 @@ robots: "index,follow"
 
     <div id="r-simple">
       <div class="carte">
-        <p class="lib">Après cotisations, il te reste</p>
+        <p class="lib">Après cotisations, il te reste chaque mois</p>
         <p class="montant" id="r-verser">—</p>
         <p class="note" id="r-verser-note"></p>
       </div>
@@ -173,16 +173,16 @@ robots: "index,follow"
           <h3>Micro-BNC</h3>
           <p class="badge" hidden>Le plus avantageux</p>
           <div class="chiffres">
-            <p class="lib">Après cotisations, il te reste</p><p class="montant c-verser"></p>
+            <p class="lib">Après cotisations, il te reste chaque mois</p><p class="montant c-verser"></p>
             <p class="lib">Tu devrais provisionner chaque mois</p><p class="montant c-provision"></p>
           </div>
           <p class="na" hidden>Non applicable au-delà de 77&nbsp;700&nbsp;€ de chiffre d'affaires par an.</p>
         </div>
         <div class="regime" id="c-reel">
-          <h3>Frais réels</h3>
+          <h3>Régime réel</h3>
           <p class="badge" hidden>Le plus avantageux</p>
           <div class="chiffres">
-            <p class="lib">Après cotisations, il te reste</p><p class="montant c-verser"></p>
+            <p class="lib">Après cotisations, il te reste chaque mois</p><p class="montant c-verser"></p>
             <p class="lib">Tu devrais provisionner chaque mois</p><p class="montant c-provision"></p>
           </div>
           <p class="na" hidden></p>
@@ -357,7 +357,7 @@ window.suivreQuiz = function(nom, props){
     if (tarif == null) return montrer("tarif");
     if (!reponses.statut || retro == null) return montrer("statut");
     if (charges == null) return;
-    if (!comparer && !reponses.regime) { $("err-regime").textContent = "Choisis micro-BNC ou frais réels, ou coche la comparaison."; return; }
+    if (!comparer && !reponses.regime) { $("err-regime").textContent = "Choisis micro-BNC ou régime réel, ou coche la comparaison."; return; }
 
     var ca = Q.caAnnuel(jours, tarif, retro);
     var chargesAnnuelles = Math.round(charges * 12);
@@ -407,7 +407,7 @@ window.suivreQuiz = function(nom, props){
   function afficherSimple(r, regime, ca, charges){
     var v = Q.fourchetteVerser(r);
     if (!v) { montrer("erreur"); return; }
-    $("r-titre").textContent = regime === "reel" ? "Ton estimation aux frais réels" : "Ton estimation en micro-BNC";
+    $("r-titre").textContent = regime === "reel" ? "Ton estimation au régime réel" : "Ton estimation en micro-BNC";
     $("r-simple").hidden = false; $("r-comparaison").hidden = true;
 
     $("r-verser").textContent = texteVerser(v);
@@ -440,7 +440,7 @@ window.suivreQuiz = function(nom, props){
       $(x[0]).classList.toggle("gagnant", gagnant === x[1]);
       $(x[0]).querySelector(".badge").hidden = gagnant !== x[1];
     });
-    $("r-titre").textContent = "Micro-BNC ou frais réels";
+    $("r-titre").textContent = "Micro-BNC ou régime réel";
     $("r-simple").hidden = true; $("r-comparaison").hidden = false;
     hypotheses(ca, charges);
     $("r-plafond").hidden = true;

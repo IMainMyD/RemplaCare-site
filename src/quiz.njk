@@ -189,6 +189,7 @@ robots: "index,follow"
         </div>
       </div>
     </div>
+    <p class="aide avertissement" id="r-comptable" hidden>Le régime réel demande en général un comptable, souvent 1&nbsp;000 à 1&nbsp;500&nbsp;€ par an, non compté ici.</p>
     <p class="aide avertissement">Ces chiffres sont une estimation et ne remplacent pas le travail d'un comptable.</p>
 
     <div class="hypo">
@@ -418,6 +419,7 @@ window.suivreQuiz = function(nom, props){
 
     hypotheses(ca, charges);
     $("r-plafond").hidden = regime !== "micro_bnc" || Q.microApplicable(ca);
+    $("r-comptable").hidden = regime !== "reel";
     terminer(v.max <= 0 ? "nul" : v.forme, "simple");
   }
 
@@ -444,6 +446,7 @@ window.suivreQuiz = function(nom, props){
     $("r-simple").hidden = true; $("r-comparaison").hidden = false;
     hypotheses(ca, charges);
     $("r-plafond").hidden = true;
+    $("r-comptable").hidden = false;
     terminer("comparaison", "comparaison");
   }
 

@@ -221,6 +221,11 @@ navCurrent: ordonnance
   .ordo-page .c-presc{left:79.0mm;top:148.9mm;width:118.2mm;height:93.1mm;background:var(--doc-presc)}
   .ordo-page .doc-bloc-titre{font-family:var(--body);font-size:12pt;font-weight:500;color:var(--doc-navy);margin:0 0 4mm}
   .ordo-page .c-inf .doc-bloc-titre,.ordo-page .c-pat .doc-bloc-titre{margin-bottom:11mm}
+  /* 4e ligne (le remplacé) : le titre se resserre pour que la carte ne déborde pas. */
+  .ordo-page .c-inf.avec-remp .doc-bloc-titre{margin-bottom:5mm}
+  .ordo-page .case-ligne{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text);
+    margin:0 0 16px;cursor:pointer;font-weight:400}
+  .ordo-page .case-ligne input{width:20px;height:20px;margin:0;accent-color:var(--navy);flex:0 0 auto}
   .ordo-page .doc-champ{margin-bottom:4.5mm}
   .ordo-page .doc-lib{font-size:12pt;color:var(--doc-texte);margin:0 0 .6mm}
   .ordo-page .doc-val{min-height:5.6mm;border-bottom:var(--filet-ep) solid var(--doc-filet);padding-bottom:.6mm;white-space:pre-wrap;word-break:break-word}
@@ -328,6 +333,16 @@ navCurrent: ordonnance
         <input type="text" id="infCoord" data-cible="vInfCoord" autocomplete="off"></div>
       <div class="field"><label for="infRpps">Numéro RPPS</label>
         <input type="text" id="infRpps" data-cible="vInfRpps" inputmode="numeric" autocomplete="off"></div>
+      <label class="case-ligne" for="remplacant" style="margin-top:16px">
+        <input type="checkbox" id="remplacant"> Je suis remplaçant·e</label>
+      <div id="rempChamps" hidden>
+        <div class="field"><label for="rempNom">Nom du remplacé·e</label>
+          <input type="text" id="rempNom" autocomplete="off" autocorrect="off" spellcheck="false"></div>
+        <div class="field"><label for="rempPrenom">Prénom du remplacé·e</label>
+          <input type="text" id="rempPrenom" autocomplete="off" autocorrect="off" spellcheck="false"></div>
+        <div class="field"><label for="rempRpps">RPPS du remplacé·e</label>
+          <input type="text" id="rempRpps" inputmode="numeric" autocomplete="off"></div>
+      </div>
       <div class="field"><label class="memo"><input type="checkbox" id="memo" checked>
         <span>Mémoriser mes informations et ma signature sur cet appareil
           <small>Rien n'est envoyé : tout reste dans ce navigateur. Les données patient ne sont jamais mémorisées.</small></span>
@@ -490,6 +505,33 @@ for (const input of document.querySelectorAll('[data-cible]')) {
     })
   })
 }
+
+/* ── REMPLAÇANT·E ─────────────────────────────────────────────────────────
+   Même règle que l'app (lib/services/ordonnanceHtml.ts, ligneRemplace) :
+   case décochée → la ligne n'existe PAS dans le document (retirée, pas masquée,
+   pour que la carte soit identique au pixel près), même si les champs sont
+   remplis. Case cochée, champs vides → ligne vierge, à compléter au stylo. */
+function majRemplace() {
+  const coche = $('remplacant').checked
+  $('rempChamps').hidden = !coche
+  const carte = document.querySelector('.c-inf')
+  carte.classList.toggle('avec-remp', coche)
+  let ligne = $('vRempChamp')
+  if (!coche) { if (ligne) ligne.remove(); return }
+  if (!ligne) {
+    ligne = document.createElement('div')
+    ligne.className = 'doc-champ'; ligne.id = 'vRempChamp'
+    ligne.innerHTML = '<p class="doc-lib">Remplace :</p><div class="doc-val" id="vRemp"></div>'
+    carte.querySelector('.doc-champs').appendChild(ligne)
+  }
+  const nom = [$('rempPrenom').value, $('rempNom').value].map(x => x.trim()).filter(Boolean).join(' ')
+  const rpps = $('rempRpps').value.trim()
+  $('vRemp').textContent = [nom, rpps ? `RPPS ${rpps}` : ''].filter(Boolean).join(' — ')
+}
+for (const id of ['remplacant', 'rempNom', 'rempPrenom', 'rempRpps']) {
+  $(id).addEventListener(id === 'remplacant' ? 'change' : 'input', majRemplace)
+}
+majRemplace() // un navigateur peut restaurer la case cochée au retour arrière
 
 /* ── DATE MASK ─────────────────────────────────────────────────────────────
    Insère les « / » automatiquement à la frappe : JJ/MM/AAAA. On ne reformate

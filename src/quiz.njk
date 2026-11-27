@@ -40,6 +40,7 @@ robots: "index,follow"
   .carte .lib{font-size:15px;color:var(--powder);margin:0 0 6px}
   .carte .montant{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:38px;line-height:1.1;margin:0;text-wrap:balance}
   .carte .note{font-size:14px;color:rgba(255,255,255,.72);margin:10px 0 0}
+  .avertissement{margin:0 0 4px}
   .carte.claire{background:#FFFFFF;color:var(--navy);border:1px solid var(--line)}
   .carte.claire .lib{color:var(--muted)}
   .carte.claire .montant{font-size:30px}
@@ -156,14 +157,13 @@ robots: "index,follow"
 
     <div id="r-simple">
       <div class="carte">
-        <p class="lib">Tu peux te verser chaque mois</p>
+        <p class="lib">Après cotisations, il te reste</p>
         <p class="montant" id="r-verser">—</p>
         <p class="note" id="r-verser-note"></p>
       </div>
       <div class="carte claire">
-        <p class="lib">À mettre de côté chaque mois</p>
+        <p class="lib">Tu devrais provisionner chaque mois</p>
         <p class="montant" id="r-provision">—</p>
-        <p class="note" id="r-provision-note"></p>
       </div>
     </div>
 
@@ -173,8 +173,8 @@ robots: "index,follow"
           <h3>Micro-BNC</h3>
           <p class="badge" hidden>Le plus avantageux</p>
           <div class="chiffres">
-            <p class="lib">Tu peux te verser chaque mois</p><p class="montant c-verser"></p>
-            <p class="lib">À mettre de côté chaque mois</p><p class="montant c-provision"></p>
+            <p class="lib">Après cotisations, il te reste</p><p class="montant c-verser"></p>
+            <p class="lib">Tu devrais provisionner chaque mois</p><p class="montant c-provision"></p>
           </div>
           <p class="na" hidden>Non applicable au-delà de 77&nbsp;700&nbsp;€ de chiffre d'affaires par an.</p>
         </div>
@@ -182,28 +182,28 @@ robots: "index,follow"
           <h3>Frais réels</h3>
           <p class="badge" hidden>Le plus avantageux</p>
           <div class="chiffres">
-            <p class="lib">Tu peux te verser chaque mois</p><p class="montant c-verser"></p>
-            <p class="lib">À mettre de côté chaque mois</p><p class="montant c-provision"></p>
+            <p class="lib">Après cotisations, il te reste</p><p class="montant c-verser"></p>
+            <p class="lib">Tu devrais provisionner chaque mois</p><p class="montant c-provision"></p>
           </div>
           <p class="na" hidden></p>
         </div>
       </div>
-      <p class="aide" style="margin:0">Après cotisations et charges. Le bas de chaque fourchette tient compte de l'impôt sur le revenu estimé ; la part à mettre de côté couvre l'URSSAF et la CARPIMKO, plus l'impôt pour le haut.</p>
     </div>
+    <p class="aide avertissement">Ces chiffres sont une estimation et ne remplacent pas le travail d'un comptable.</p>
 
     <div class="hypo">
-      <strong>Hypothèses</strong>
+      <strong>Synthèse</strong>
       <ul>
         <li id="r-ca"></li>
         <li id="r-charges"></li>
         <li>11 mois travaillés par an, lissés sur 12.</li>
         <li id="r-plafond" hidden>Au-delà de 77&nbsp;700&nbsp;€ de chiffre d'affaires par an, tu sors du micro-BNC : cette estimation n'est plus qu'indicative.</li>
       </ul>
-      <p style="margin:10px 0 0">C'est une estimation à partir des barèmes 2026. Elle ne remplace pas tes avis URSSAF et CARPIMKO.</p>
+      <p style="margin:10px 0 0">Ces estimations sont faites avec le moteur de calcul officiel de l'URSSAF, aux barèmes URSSAF et CARPIMKO 2026, et ne remplacent pas les avis que tu reçois.</p>
     </div>
-    <p class="accroche">Suis ça mois par mois, à partir de ton vrai planning.</p>
-    <a class="cta vert" id="lien-ios" href="https://apps.apple.com/fr/app/remplacare/id6778571454" data-plateforme="ios">Télécharger RemplaCare sur iPhone</a>
-    <a class="cta vert" id="lien-android" href="https://github.com/IMainMyD/RemplaCare-site/releases/latest/download/Remplacare.apk" data-plateforme="android">Télécharger RemplaCare sur Android</a>
+    <p class="accroche">Tu veux prévoir ton CA et anticiper tes cotisations&nbsp;?</p>
+    <a class="cta vert" id="lien-ios" href="https://apps.apple.com/fr/app/remplacare/id6778571454" data-plateforme="ios">Télécharge RemplaCare gratuitement</a>
+    <a class="cta vert" id="lien-android" href="https://github.com/IMainMyD/RemplaCare-site/releases/latest/download/Remplacare.apk" data-plateforme="android">Télécharge RemplaCare gratuitement</a>
     <button class="retour" id="refaire">Refaire le quiz</button>
   </section>
 </div>
@@ -411,19 +411,10 @@ window.suivreQuiz = function(nom, props){
     $("r-simple").hidden = false; $("r-comparaison").hidden = true;
 
     $("r-verser").textContent = texteVerser(v);
-    $("r-verser-note").textContent =
-      v.max <= 0 ? "Avec ces chiffres, les cotisations et les charges absorbent tout ton chiffre d'affaires."
-      : v.forme === "fourchette" ? "Après cotisations et charges. Le bas tient compte de l'impôt sur le revenu estimé."
-      : v.forme === "montant" ? "Après cotisations et charges. À ce niveau de revenu, l'impôt estimé est nul."
-      : "Après cotisations et charges, avant l'impôt sur le revenu, qui n'a pas pu être estimé.";
-
-    var p = provisionDe(r);
-    $("r-provision").textContent = texteProvision(p);
-    $("r-provision-note").textContent =
-      !p ? "Le détail des cotisations n'a pas pu être calculé."
-      : p.forme === "fourchette" ? "URSSAF et CARPIMKO pour le bas, impôt sur le revenu en plus pour le haut."
-      : p.forme === "montant" ? "URSSAF et CARPIMKO. À ce niveau de revenu, l'impôt estimé est nul."
-      : "URSSAF et CARPIMKO. L'impôt sur le revenu n'a pas pu être estimé.";
+    $("r-verser-note").textContent = v.max <= 0
+      ? "Avec ces chiffres, les cotisations et les charges absorbent tout ton chiffre d'affaires." : "";
+    $("r-verser-note").hidden = v.max > 0;
+    $("r-provision").textContent = texteProvision(provisionDe(r));
 
     hypotheses(ca, charges);
     $("r-plafond").hidden = regime !== "micro_bnc" || Q.microApplicable(ca);
@@ -463,6 +454,7 @@ window.suivreQuiz = function(nom, props){
       a.hidden = !x[1];
       a.style.display = x[1] ? "" : "none";
       if (x[1]) a.href = x[1];
+      a.textContent = "Télécharge RemplaCare gratuitement" + (liens.ios && liens.android ? (x[0] === "lien-ios" ? " sur iPhone" : " sur Android") : "");
     });
     montrer("resultat");
     suivre("quiz_resultat", { forme: forme, mode: mode });

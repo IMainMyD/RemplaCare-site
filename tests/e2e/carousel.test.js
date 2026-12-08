@@ -356,9 +356,10 @@ test('le focus clavier dans une carte met en pause, la sortie reprend', async ()
 });
 
 test('un clic souris dans la carte lève la pause du focus clavier', async () => {
-  const page = await open({ times: '--t-switch:40ms', cycle: '300ms' });
+  // Cycle de 6 s par défaut pendant la séquence clavier : avec 300 ms le carrousel
+  // pouvait changer d'onglet entre le chargement et le Tab (test instable).
+  const page = await open({ times: '--t-switch:40ms', fast: false });
   await page.mouse.move(5, 5);
-  await page.addStyleTag({ content: ':root{--cycle:60s}' });
   await page.focus('#tab-calendrier');
   for (let i = 0; i < 6; i++) {
     if (await page.evaluate(() => !!document.activeElement.closest('.panel'))) break;
@@ -370,7 +371,18 @@ test('un clic souris dans la carte lève la pause du focus clavier', async () =>
   const first = await selected(page);
   await page.locator('#panel-' + first + ' h3').click();
   assert.equal(await page.getAttribute('[data-carousel]', 'data-paused'), null);
-  await page.addStyleTag({ content: ':root{--cycle:300ms}' });
-  await page.waitForFunction((f) => document.querySelector('[role=tab][aria-selected="true"]').dataset.tool !== f, first, { timeout: 4000 });
+  // Le minuteur reprend vraiment : l'animation de l'anneau est « running » et son temps avance.
+  // (On ne raccourcit pas --cycle en cours de route : Chromium termine alors l'animation sans événement animationend.)
+  const ring = () => page.evaluate(() => {
+    const an = document.querySelector('[role=tab][aria-selected="true"] .ring-path').getAnimations()[0];
+    return { state: an.playState, t: an.currentTime };
+  });
+  const r1 = await ring();
+  await page.waitForTimeout(400);
+  const r2 = await ring();
+  assert.equal(r1.state, 'running');
+  assert.equal(r2.state, 'running');
+  assert.ok(r2.t - r1.t >= 200, 'le minuteur doit avancer après le clic (' + r1.t + ' -> ' + r2.t + ')');
+  assert.equal(await selected(page), first);
   await page.close();
 });

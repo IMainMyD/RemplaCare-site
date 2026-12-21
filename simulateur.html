@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulateur de cotisations — RemplaCare</title>
+  <meta name="description" content="Estime tes cotisations URSSAF et CARPIMKO et combien mettre de côté, selon ton régime et ton profil. Gratuit, sans inscription.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#1C324A;--sage:#77A895;--sage-soft:#E3EFEC;--powder:#BFD6F6;--green:#2EBB6F;--bg:#FBFBF9;--surface:#FFFFFF;--border:#E5E5E0;--text:#1C324A;--text-2:#6B7A88;--danger:#E84545;--radius-l:24px;--radius-m:18px;--radius-s:12px;--title:"Fraunces",Georgia,serif;--body:"Jost","Helvetica Neue",Arial,sans-serif;}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+    .wrap{max-width:680px;margin:0 auto;padding:32px 20px 64px}
+    h1{font-family:var(--title);font-weight:600;font-size:30px;line-height:1.2;margin:0 0 8px}
+    .sub{color:var(--text-2);font-size:15px;margin:0 0 28px}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-l);padding:24px;margin-bottom:20px}
+    label{display:block;font-weight:500;font-size:14px;margin-bottom:8px}
+    .hint{color:var(--text-2);font-size:13px;font-weight:400;margin-top:6px}
+    input[type=number],select{width:100%;padding:13px 14px;font-family:var(--body);font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-m);appearance:none}
+    input[type=number]:focus,select:focus{outline:2px solid var(--sage);outline-offset:1px}
+    select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B7A88' stroke-width='2'><polyline points='6 9 12 15 18 9'/></svg>");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+    .seg{display:flex;gap:8px;flex-wrap:wrap}
+    .seg button{flex:1 1 30%;padding:11px 8px;font-family:var(--body);font-size:14px;font-weight:500;color:var(--text-2);background:var(--bg);border:1px solid var(--border);border-radius:999px;cursor:pointer}
+    .seg button[aria-pressed=true]{background:var(--sage-soft);border-color:var(--sage);color:var(--text)}
+    .field{margin-bottom:18px}
+    .field:last-child{margin-bottom:0}
+    .cta{width:100%;padding:15px;margin-top:4px;font-family:var(--body);font-size:16px;font-weight:500;color:#fff;background:var(--navy);border:0;border-radius:999px;cursor:pointer}
+    .cta:disabled{opacity:.45;cursor:not-allowed}
+    .recap{margin-top:14px;padding:12px 14px;background:var(--bg);border-radius:var(--radius-s);font-size:14px;color:var(--text-2)}
+    .recap b{color:var(--text);font-weight:500}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+    .tile{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-m);padding:16px}
+    .tile .k{font-size:12px;color:var(--text-2);margin:0 0 4px}
+    .tile .v{font-family:var(--title);font-size:22px;margin:0}
+    .tile .note{font-size:11px;line-height:1.4;color:var(--text-2);margin:6px 0 0}
+    table{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
+    td{padding:9px 0;border-bottom:1px solid var(--border)}
+    td:last-child{text-align:right;font-weight:500}
+    tr:last-child td{border-bottom:0}
+    h2{font-family:var(--title);font-weight:600;font-size:19px;margin:0 0 10px}
+    .legal{font-size:13px;color:var(--text-2)}
+    .legal ul{padding-left:18px;margin:10px 0}
+    .legal li{margin-bottom:6px}
+    .err{background:#FBE5E5;border:1px solid var(--danger);color:#8A1F1F;border-radius:var(--radius-m);padding:14px;font-size:14px}
+    .hidden{display:none}
+    .alert{background:var(--sage-soft);border-left:4px solid var(--sage);border-radius:var(--radius-m);padding:12px;margin-top:16px}
+    .hero{background:var(--navy);color:#fff;border-radius:var(--radius-l);padding:26px 24px;text-align:center;margin-top:20px}
+    .hero .amount{font-family:var(--title);font-size:42px;line-height:1;margin:0}
+    .hero .note{font-size:13px;color:var(--powder);margin:8px 0 0}
+    .spin{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:r .7s linear infinite;vertical-align:-2px}
+    @keyframes r{to{transform:rotate(360deg)}}
+    @media(max-width:420px){.grid{grid-template-columns:1fr}h1{font-size:25px}.hero .amount{font-size:36px}}</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Combien te reste-t-il vraiment ?</h1>
+  <p class="sub">Estime tes cotisations URSSAF et CARPIMKO d'infirmier libéral remplaçant,
+     et les mois où les prélèvements peuvent augmenter. Gratuit, sans inscription.</p>
+
+  <div class="card">
+    <div class="field">
+      <label for="ca">Chiffre d'affaires annuel (après rétrocession)</label>
+      <input type="number" id="ca" min="0" step="500" inputmode="numeric" placeholder="45000">
+      <p class="hint">Ex: 45 000 € par an. C'est ce qui reste dans ta poche après ce que l'assurance maladie te reverse.</p>
+    </div>
+
+    <div class="field">
+      <label for="charges">Charges professionnelles annuelles</label>
+      <input type="number" id="charges" min="0" step="100" inputmode="numeric" placeholder="6000">
+      <p class="hint">Véhicule, matériel, logiciel, assurance, cotisation ordinale…</p>
+    </div>
+
+    <div class="field">
+      <label for="regime">Ton régime fiscal</label>
+      <select id="regime">
+        <option value="micro_bnc">Micro-BNC (abattement forfaitaire 34,65%)</option>
+        <option value="reel">Frais réels (déclaration contrôlée)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="caisse">Ta caisse de retraite</label>
+      <select id="caisse">
+        <option value="auxiliaire_medical">CARPIMKO (infirmiers et masseurs-kinésithérapeutes)</option>
+        <option value="cipav">CIPAV (professionnels de santé)</option>
+      </select>
+    </div>
+
+    <button class="cta" id="go">Calculer</button>
+    <div class="recap" id="recap"></div>
+  </div>
+
+  <div id="erreur" class="card err hidden" role="alert"></div>
+
+  <div id="resultats" class="hidden">
+    <div class="hero">
+      <p class="over">Cotisations URSSAF et CARPIMKO</p>
+      <p class="amount" id="r-cotis">—</p>
+      <p class="note">par an, en moyenne</p>
+    </div>
+
+    <div class="card">
+      <h2>Quels mois prêteront attention ?</h2>
+      <p id="r-alerte" class="alert hidden">—</p>
+      <p class="legal" id="r-note">Pour plus de détails, ouvre l'application mobile.</p>
+    </div>
+
+    <div style="text-align:center;margin-top:20px">
+      <a href="https://apps.apple.com/app/..." class="cta" target="_blank" rel="noopener">
+        Voir le calendrier mois par mois et les montants exacts
+      </a>
+      <p style="font-size:12px;color:var(--text-2);margin-top:8px">Échéancier complet avec provision mensuelle et simulations illimitées.</p>
+    </div>
+  </div>
+
+  <div class="card legal">
+    <h2>À lire avant d'utiliser ces chiffres</h2>
+    <ul>
+      <li>Ce simulateur s'adresse aux <b>professionnels libéraux en remplacement</b> (infirmiers, masseurs-kinésithérapeutes, auxiliaires médicaux).</li>
+      <li>Il ne calcule pas l'<b>impôt sur le revenu</b>. Le chiffre affiché est net avant impôt.</li>
+      <li>Il ne calcule pas la <b>cotisation ordinale</b> — à ajouter dans tes charges.</li>
+      <li>Les montants sont <b>indicatifs</b>. Ils ne se substituent pas aux décomptes réels de l'URSSAF, de ta caisse de retraite ou de l'administration fiscale, ni à l'avis de ton expert-comptable.</li>
+    </ul>
+    <p style="margin-bottom:0">Calculs fournis par le moteur officiel URSSAF (<a href="https://mon-entreprise.urssaf.fr" target="_blank" rel="noopener">mon-entreprise</a>),
+       barèmes <span id="annee"></span>.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var ENDPOINT = "https://eyackplrxyqsrrpsmarz.supabase.co/functions/v1/compute-echeancier";
+  var ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV5YWNrcGxyeHlxc3JycHNtYXJ6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg1MDMxMjUsImV4cCI6MjA5NDA3OTEyNX0.Png9VY6FIYLIDY5EeI0avymkxOz9EJcGyo9MBbI86MY";
+
+  var $ = function(id){ return document.getElementById(id); };
+  $("annee").textContent = new Date().getFullYear();
+
+  // ── Annualisation ──────────────────────────────────────────────────────────
+  function euros(n){
+    return Math.round(n).toLocaleString("fr-FR") + " €";
+  }
+
+  function majRecap(){
+    var ca = parseFloat($("ca").value) || 0;
+    var charges = parseFloat($("charges").value) || 0;
+    var regime = $("regime").value;
+    var caisse = $("caisse").value;
+
+    if (ca <= 0 || charges > ca) {
+      $("recap").textContent = "";
+      return;
+    }
+    $("recap").innerHTML = "CA annuel : <b>" + euros(ca) + "</b> — Charges : " + euros(charges) + ".";
+  }
+
+  // ── Appel ──────────────────────────────────────────────────────────────────
+  var MESSAGES = {
+    PARAMS_INVALIDES: "Les montants saisis ne permettent pas le calcul.",
+    API_INDISPONIBLE: "Le service de calcul est momentanément indisponible.",
+    TIMEOUT: "Le calcul a mis trop de temps.",
+    REGLE_INCONNUE: "Les règles URSSAF ont changé temporairement.",
+    RESEAU: "Impossible de joindre le service de calcul."
+  };
+
+  function erreur(code){
+    $("resultats").classList.add("hidden");
+    var box = $("erreur");
+    box.textContent = MESSAGES[code] || MESSAGES.RESEAU;
+    box.classList.remove("hidden");
+  }
+
+  $("go").addEventListener("click", function(){
+    var ca = parseFloat($("ca").value) || 0;
+    var charges = parseFloat($("charges").value) || 0;
+    var regime = $("regime").value;
+    var caisse = $("caisse").value;
+
+    if (ca <= 0 || charges > ca || ca > 1000000) { erreur("PARAMS_INVALIDES"); return; }
+
+    var btn = $("go");
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spin"></span> Calcul en cours…';
+    $("erreur").classList.add("hidden");
+
+    fetch(ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + ANON_KEY,
+        "apikey": ANON_KEY
+      },
+      body: JSON.stringify({
+        caAnnuel: Math.round(ca),
+        chargesAnnuelles: Math.round(charges),
+        regime: regime,
+        metier: caisse,
+        remplacant: true
+      })
+    })
+    .then(function(r){
+      return r.json().then(function(data){
+        if (!r.ok) throw new Error((data && data.code) || "RESEAU");
+        return data;
+      });
+    })
+    .then(function(data){
+      afficher(data.resultat);
+    })
+    .catch(function(e){
+      erreur(MESSAGES[e.message] ? e.message : "RESEAU");
+    })
+    .finally(function(){
+      btn.disabled = false;
+      btn.textContent = "Recalculer";
+    });
+  });
+
+  // ── Logique fourchette + alerte (spec 05) ──────────────────────────────────
+  function afficher(r){
+    // ── Fourchette de cotisations (min/max arrondis à la centaine) ────────────
+    var valeurs = r.montantsDus.map(function(m){ return m.cotisations; }).filter(function(v){ return Number.isFinite(v) && v >= 0; });
+    if (valeurs.length === 0) { erreur("PARAMS_INVALIDES"); return; }
+    var min = Math.floor(Math.min.apply(null, valeurs) / 100) * 100;
+    var max = Math.ceil(Math.max.apply(null, valeurs) / 100) * 100;
+    var texte = min === max ? "Environ " + euros(min) + " de cotisations par an" : "Entre " + euros(min) + " et " + euros(max) + " de cotisations par an";
+    $("r-cotis").textContent = texte;
+
+    // ── Alerte mois critiques (sans montant, spec 02 §1) ──────────────────────
+    var moisCritiques = r.echeancier.moisCritiques.length;
+    var periode = "sur les 3 prochaines années";
+    var alerte = moisCritiques === 0
+      ? null
+      : (moisCritiques === 1
+          ? "1 mois " + periode + " prélèvera nettement plus que les autres."
+          : moisCritiques + " mois " + periode + " prélèveront nettement plus que les autres.");
+    var divAlerte = $("r-alerte");
+    if (alerte) {
+      divAlerte.textContent = alerte;
+      divAlerte.classList.remove("hidden");
+    } else {
+      divAlerte.classList.add("hidden");
+    }
+
+    $("resultats").classList.remove("hidden");
+  }
+
+  // ── Pré-remplissage ────────────────────────────────────────────────────────
+  majRecap();
+})();
+</script>
+</body>
+</html>

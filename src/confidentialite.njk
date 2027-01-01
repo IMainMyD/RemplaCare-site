@@ -21,7 +21,7 @@ robots: "index,follow"
 {% block content %}
 <h1>Politique de Confidentialité — RemplaCare</h1>
 <p><strong>Dernière mise à jour : 02/01/2027</strong><br>
-<strong>Version : 1.2</strong></p>
+<strong>Version : 1.3</strong></p>
 <hr />
 <p>La présente Politique de confidentialité décrit la manière dont RemplaCare (ci-après « l'Application ») collecte, utilise et protège les données à caractère personnel de ses utilisateurs, conformément au Règlement général sur la protection des données (RGPD) et à la loi « Informatique et Libertés ».</p>
 <h2>1. Responsable du traitement</h2>
@@ -55,7 +55,12 @@ robots: "index,follow"
 <li>Calendrier de disponibilités et de jours travaillés, jours marqués comme payés ;</li>
 <li>Chiffre d'affaires, rétrocessions, tournées et cabinets saisis par l'utilisateur ;</li>
 <li>Statut fiscal, situation du foyer (situation, enfants, autres revenus) et charges professionnelles, si l'utilisateur les renseigne pour estimer ses cotisations et son impôt ;</li>
+<li>Date de début d'activité libérale, montants encaissés avant l'utilisation de l'Application et montants totaux des derniers avis de cotisations Urssaf et CARPIMKO, si l'utilisateur les renseigne ;</li>
 <li>Données importées depuis le calendrier de l'appareil (dates et libellés d'événements sélectionnés par l'utilisateur), avec son autorisation.</li>
+</ul>
+<p><strong>Données d'abonnement</strong></p>
+<ul>
+<li>Offre choisie, statut, date de fin et renouvellement de l'abonnement RemplaCare Pro. Les coordonnées bancaires sont traitées par Apple et ne nous sont jamais transmises.</li>
 </ul>
 <p><strong>Données techniques</strong></p>
 <ul>
@@ -68,6 +73,8 @@ robots: "index,follow"
 <ul>
 <li><strong>Création et gestion du compte utilisateur</strong> — base légale : exécution du contrat (acceptation des CGU) ;</li>
 <li><strong>Fourniture des fonctionnalités</strong> (calendrier, suivi du chiffre d'affaires, tournées, indicateurs, génération de documents récapitulatifs) — base légale : exécution du contrat ;</li>
+<li><strong>Gestion de l'abonnement RemplaCare Pro</strong> — base légale : exécution du contrat ;</li>
+<li><strong>Estimation des cotisations et de l'impôt</strong> — base légale : exécution du contrat ;</li>
 <li><strong>Import du calendrier de l'appareil</strong> — base légale : consentement de l'utilisateur, exprimé via l'autorisation du système d'exploitation ;</li>
 <li><strong>Envoi de notifications locales</strong> liées à l'activité — base légale : consentement, révocable à tout moment dans les réglages ;</li>
 <li><strong>Mesure d'audience</strong> — base légale, dans l'Application : consentement, révocable à tout moment dans les réglages ;</li>
@@ -81,7 +88,7 @@ robots: "index,follow"
 <h2>6. Documents récapitulatifs générés par l'utilisateur</h2>
 <p>L'Application permet à l'utilisateur de générer des documents récapitulant ses jours programmés et le chiffre d'affaires associé, à partir des seules données qu'il a lui-même saisies. Ces documents sont <strong>déclaratifs</strong> : ils sont établis sur la base des informations renseignées par l'utilisateur, sans vérification ni certification par l'éditeur, et n'ont aucune valeur probante, comptable ou officielle. L'utilisateur est seul responsable de l'exactitude des données et de l'usage qu'il fait de ces documents.</p>
 <h2>7. Hébergement et localisation des données</h2>
-<p>Les données sont hébergées par le prestataire <strong>Supabase</strong>, sur une infrastructure située dans l'Union européenne (région de Francfort, Allemagne). Ce prestataire agit en qualité de sous-traitant au sens du RGPD et présente des garanties appropriées en matière de protection des données.</p>
+<p>Les données sont hébergées par le prestataire <strong>Supabase</strong>, sur une infrastructure située dans l'Union européenne (région de Paris, France). Ce prestataire agit en qualité de sous-traitant au sens du RGPD et présente des garanties appropriées en matière de protection des données.</p>
 <h2>8. Mesure d'audience</h2>
 <p>Avec l'accord explicite de l'utilisateur, révocable à tout moment dans les réglages, l'Application transmet des données d'usage au prestataire <strong>PostHog</strong>, hébergé dans l'Union européenne. Ces données sont rattachées à un identifiant technique, sans nom, adresse électronique, montant ni numéro RPPS. Elles servent à comprendre quelles fonctionnalités sont utilisées. Aucun suivi publicitaire n'est effectué. Cette mesure est désactivée par défaut.</p>
 
@@ -96,7 +103,10 @@ uniquement pour produire votre estimation. Elles ne sont pas enregistrées, sauf
 temporaires de ce serveur lorsqu'un calcul échoue.</p>
   
   <h2>9. Destinataires et sous-traitants</h2>
-  <p>Les données ne sont accessibles qu'aux éditeurs et aux sous-traitants techniques strictement nécessaires au fonctionnement du service, notamment l'hébergeur et le prestataire de mesure d'audience mentionnés ci-dessus. <strong>Les données ne sont ni vendues, ni louées, ni cédées à des tiers à des fins commerciales.</strong></p>
+  <p>Les données ne sont accessibles qu'aux éditeurs et aux sous-traitants techniques strictement nécessaires au fonctionnement du service, notamment l'hébergeur et le prestataire de mesure d'audience mentionnés ci-dessus, ainsi que <strong>RevenueCat</strong> pour l'abonnement.</p>
+  <p><strong>RevenueCat</strong> (société américaine) : gestion des abonnements. Il reçoit un identifiant technique de compte, les informations d'achat transmises par Apple et des données techniques sur l'appareil. Il ne reçoit de notre part ni nom, ni adresse électronique, ni chiffre d'affaires. Ces données peuvent être traitées hors de l'Union européenne, dans le cadre de l'accord de traitement des données de RevenueCat.</p>
+  <p>Apple traite les paiements en tant que responsable de traitement distinct, selon sa propre politique de confidentialité.</p>
+  <p><strong>Les données ne sont ni vendues, ni louées, ni cédées à des tiers à des fins commerciales.</strong></p>
 
 <h2>10. Évolutions du service</h2>
 <p>Des fonctionnalités sont susceptibles d'être ajoutées à l'Application, notamment : synchronisation ou saisie manuelle de virements bancaires, partage d'un calendrier avec un autre professionnel (avec proposition de dates), conseils et suivi d'objectifs, projections d'activité. Toute fonctionnalité nouvelle impliquant un traitement de données supplémentaire (par exemple l'intervention d'un prestataire d'agrégation bancaire ou le partage de données entre utilisateurs) fera l'objet d'une information préalable et, le cas échéant, d'un recueil du consentement, ainsi que d'une mise à jour de la présente Politique.</p>

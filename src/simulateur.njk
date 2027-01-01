@@ -165,7 +165,7 @@ navCurrent: simulateur
     </ul>
     <p style="margin-bottom:0">Calculs fournis par le moteur officiel URSSAF
        (<a href="https://mon-entreprise.urssaf.fr" target="_blank" rel="noopener">mon-entreprise</a>),
-       barèmes <span id="annee"></span>.</p>
+       barèmes <span id="annee">2026</span>.</p>
   </div>
 </div>
 {% endblock %}
@@ -192,7 +192,8 @@ navCurrent: simulateur
   for (var m = 1; m <= 12; m++) {
     sMois.add(new Option(m + (m === 1 ? " mois" : " mois"), m, false, m === 11));
   }
-  $("annee").textContent = new Date().getFullYear();
+  // Année des barèmes : celle que renvoie le moteur (dateBaremes), jamais
+  // l'horloge du visiteur. Le « 2026 » du HTML vaut avant le premier calcul.
 
   // ── Bascule de période ─────────────────────────────────────────────────────
   var LABELS = {
@@ -304,6 +305,7 @@ navCurrent: simulateur
       });
     })
     .then(function(data){
+      if (data.dateBaremes) $("annee").textContent = data.dateBaremes;
       afficher(data.resultat, Math.round(ca));
     })
     .catch(function(e){
